@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>海灘清潔挑戰</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(to top, #f2c185 0%, #87ceeb 100%);
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+      font-family: Arial, sans-serif;
+    }
+
+    .trash {
+      position: absolute;
+      font-size: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .trash:hover {
+      transform: scale(1.5);
+    }
+
+    #score {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 24px;
+      color: #333;
+      background: rgba(255,255,255,0.7);
+      padding: 8px 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="score">分數：0</div>
+  <script>
+    const icons = ["🧃", "🥤", "🍂", "🪣", "🧴", "🪶", "🧻", "🥡", "🍽️", "🧊"];
+    const totalTrash = 50;
+    const body = document.body;
+    let score = 0;
+
+    for (let i = 0; i < totalTrash; i++) {
+      const trash = document.createElement("div");
+      trash.className = "trash";
+      trash.textContent = icons[Math.floor(Math.random() * icons.length)];
+      trash.style.left = Math.random() * window.innerWidth + "px";
+      trash.style.top = Math.random() * window.innerHeight + "px";
+      trash.style.transform = `rotate(${Math.random() * 360}deg)`;
+      body.appendChild(trash);
+
+      trash.addEventListener("click", () => {
+        trash.remove();
+        score++;
+        document.getElementById("score").textContent = "分數：" + score;
+      });
+    }
+  </script>
+</body>
+</html>
